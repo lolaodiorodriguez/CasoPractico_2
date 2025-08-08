@@ -1,0 +1,13 @@
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\bin\Debug\Modelos.exe.config
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\bin\Debug\Modelos.exe
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\bin\Debug\Modelos.pdb
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\bin\Debug\EntityFramework.dll
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\bin\Debug\EntityFramework.xml
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\obj\Debug\Modelos.csproj.AssemblyReference.cache
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\obj\Debug\Modelos.csproj.CoreCompileInputs.cache
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\obj\Debug\Modelos.csproj.Up2Date
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\obj\Debug\Modelos.exe
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\obj\Debug\Modelos.pdb
+C:\Users\fabio\Escritorio\Fidelitas\Programacion Avanzada C##\Practica4\CasoPractico_2\CasoPractico2_G4\Modelos\obj\Debug\Modelos.exe.config

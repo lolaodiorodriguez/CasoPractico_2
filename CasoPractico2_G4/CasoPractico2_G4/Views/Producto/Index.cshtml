@@ -1,0 +1,148 @@
+﻿@{
+    ViewBag.Title = "Productos";
+    var apiBase = System.Configuration.ConfigurationManager.AppSettings["ApiBaseUrl"];
+}
+
+<h2 class="mb-3">Productos</h2>
+
+<div class="d-flex justify-content-between mb-2">
+    <div>
+        <a class="btn btn-success" href="@Url.Action("Create","Producto")">Nuevo</a>
+    </div>
+    <div class="input-group" style="max-width: 320px;">
+        <span class="input-group-text">Filtrar</span>
+        <select id="filtroCategoria" class="form-select">
+            <option value="">Todas</option>
+            <option>Fútbol</option>
+            <option>Básquetbol</option>
+            <option>Natación</option>
+            <option>Tenis</option>
+        </select>
+    </div>
+</div>
+
+<table class="table table-striped table-bordered table-hover" id="tablaProductos">
+    <thead>
+        <tr>
+            <th style="width:80px;">Id</th>
+            <th>Nombre</th>
+            <th style="width:120px;">Precio</th>
+            <th style="width:100px;">Stock</th>
+            <th style="width:140px;">Categoría</th>
+            <th style="width:220px;"></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<!-- Modal Detalle -->
+<div class="modal fade" id="detalleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detalle de producto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <dl class="row mb-0" id="detalleBody"></dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+(function () {
+  const apiBase = '@apiBase'; // tomado de Web.config
+  const $tbody = document.querySelector('#tablaProductos tbody');
+  const $filtro = document.getElementById('filtroCategoria');
+
+  let productos = []; // cache local para filtrar y re-render
+
+  // Util: renderizar filas
+  function render(lista) {
+    $tbody.innerHTML = lista.map(p => `
+      <tr data-id="${p.Id}">
+        <td>${p.Id}</td>
+        <td>${p.Nombre}</td>
+        <td>${p.Precio}</td>
+        <td>${p.Stock}</td>
+        <td>${p.Categoria}</td>
+        <td>
+          <button class="btn btn-info btn-sm me-1 js-detalle" data-id="${p.Id}">Detalles</button>
+          <a class="btn btn-primary btn-sm me-1" href="@Url.Action("Edit","Producto")?id=${p.Id}">Editar</a>
+          <button class="btn btn-danger btn-sm js-eliminar" data-id="${p.Id}">Eliminar</button>
+        </td>
+      </tr>`).join('');
+    wireRowButtons();
+  }
+
+  // GET lista
+  async function cargarLista() {
+    try {
+      const res = await fetch(apiBase + 'api/productos');
+      if (res.status === 404) { window.location = '@Url.Action("NotFound","Error")'; return; }
+      if (!res.ok) { window.location = '@Url.Action("General","Error")'; return; }
+      productos = await res.json();
+      render(productos);
+    } catch (e) {
+      window.location = '@Url.Action("General","Error")';
+    }
+  }
+
+  // GET detalle
+  async function mostrarDetalle(id) {
+    try {
+      const res = await fetch(apiBase + 'api/productos/' + id);
+      if (res.status === 404) { window.location = '@Url.Action("NotFound","Error")'; return; }
+      if (!res.ok) { window.location = '@Url.Action("General","Error")'; return; }
+      const p = await res.json();
+      const body = document.getElementById('detalleBody');
+      body.innerHTML = `
+        <dt class="col-sm-4">Nombre</dt><dd class="col-sm-8">${p.Nombre}</dd>
+        <dt class="col-sm-4">Descripción</dt><dd class="col-sm-8">${p.Descripcion ?? ''}</dd>
+        <dt class="col-sm-4">Precio</dt><dd class="col-sm-8">${p.Precio}</dd>
+        <dt class="col-sm-4">Stock</dt><dd class="col-sm-8">${p.Stock}</dd>
+        <dt class="col-sm-4">Categoría</dt><dd class="col-sm-8">${p.Categoria}</dd>`;
+      new bootstrap.Modal(document.getElementById('detalleModal')).show();
+    } catch (e) {
+      window.location = '@Url.Action("General","Error")';
+    }
+  }
+
+  // DELETE
+  async function eliminar(id) {
+    if (!confirm('¿Eliminar este producto?')) return;
+    try {
+      const res = await fetch(apiBase + 'api/productos/' + id, { method: 'DELETE' });
+      if (res.status === 404) { window.location = '@Url.Action("NotFound","Error")'; return; }
+      if (!res.ok) { window.location = '@Url.Action("General","Error")'; return; }
+      productos = productos.filter(p => p.Id !== id);
+      render(productos);
+    } catch (e) {
+      window.location = '@Url.Action("General","Error")';
+    }
+  }
+
+  // Wire botones por fila
+  function wireRowButtons() {
+    document.querySelectorAll('.js-detalle').forEach(btn => {
+      btn.onclick = () => mostrarDetalle(parseInt(btn.dataset.id, 10));
+    });
+    document.querySelectorAll('.js-eliminar').forEach(btn => {
+      btn.onclick = () => eliminar(parseInt(btn.dataset.id, 10));
+    });
+  }
+
+  // Filtrado por categoría
+  $filtro.onchange = () => {
+    const cat = $filtro.value;
+    const lista = cat ? productos.filter(p => p.Categoria === cat) : productos;
+    render(lista);
+  };
+
+  // Inicial
+  cargarLista();
+})();
+    </script>
+}

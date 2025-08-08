@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "CasoPractico2_G4\\Web.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Web_API\\Web_API.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
